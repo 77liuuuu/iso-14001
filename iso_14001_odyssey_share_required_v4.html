@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISO 14001：奧德賽永續航程 | 互動式教學與認證系統</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            950: '#022c22',
+                        },
+                        amber: {
+                            450: '#f59e0b',
+                        },
+                        ocean: {
+                            800: '#0f2b48',
+                            900: '#0a192f',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans TC', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .epic-gradient {
+            background: linear-gradient(135deg, #064e3b 0%, #0a192f 50%, #1e1b4b 100%);
+        }
+        .gold-border {
+            border: 2px solid #f59e0b;
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+        }
+        .cert-bg {
+            background: radial-gradient(circle, #fffdfa 0%, #f7f3e9 100%);
+        }
+    </style>
+
+    <!-- Open Graph for Facebook Sharing -->
+    <meta property="og:title" content="ISO 14001：奧德賽永續航程認證">
+    <meta property="og:description" content="挑戰 20 題 ISO 14001 永續考驗，解鎖尊爵高級環境艦長榮譽證書！">
+    <meta property="og:type" content="website">
+
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 w-full glass-card border-b border-emerald-500/20 px-4 lg:px-8 py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('journey')">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-500 to-amber-400 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg">
+                    <i class="fa-solid fa-ship"></i>
+                </div>
+                <div>
+                    <h1 class="font-cinzel text-lg font-bold tracking-wider text-amber-400">ISO 14001</h1>
+                    <p class="text-xs text-emerald-300 tracking-wider">奧德賽永續航程教學網</p>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-1 lg:space-x-6 text-sm font-medium">
+                <button onclick="switchTab('journey')" id="nav-journey" class="nav-btn text-emerald-400 border-b-2 border-emerald-400 px-3 py-2 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-compass"></i> 史詩航程教學
+                </button>
+                <button onclick="switchTab('pdca')" id="nav-pdca" class="nav-btn text-slate-300 hover:text-emerald-400 px-3 py-2 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-circle-notch"></i> PDCA 羅盤 & 工具
+                </button>
+                <button onclick="switchTab('knowledge')" id="nav-knowledge" class="nav-btn text-slate-300 hover:text-emerald-400 px-3 py-2 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-book-bookmark"></i> 知識寶庫
+                </button>
+                <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-btn text-amber-400 hover:text-amber-300 font-bold bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 rounded-lg px-4 py-2 flex items-center gap-2 transition">
+                    <i class="fa-solid fa-scroll"></i> 認證測驗考驗
+                </button>
+            </nav>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-emerald-400 text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden mt-3 pt-3 border-t border-slate-800 flex flex-col space-y-2">
+            <button onclick="switchTab('journey'); toggleMobileMenu();" class="text-left text-emerald-400 px-3 py-2 rounded flex items-center gap-2">
+                <i class="fa-solid fa-compass"></i> 史詩航程教學
+            </button>
+            <button onclick="switchTab('pdca'); toggleMobileMenu();" class="text-left text-slate-300 px-3 py-2 rounded flex items-center gap-2">
+                <i class="fa-solid fa-circle-notch"></i> PDCA 羅盤 & 工具
+            </button>
+            <button onclick="switchTab('knowledge'); toggleMobileMenu();" class="text-left text-slate-300 px-3 py-2 rounded flex items-center gap-2">
+                <i class="fa-solid fa-book-bookmark"></i> 知識寶庫
+            </button>
+            <button onclick="switchTab('quiz'); toggleMobileMenu();" class="text-left text-amber-400 font-bold px-3 py-2 rounded flex items-center gap-2">
+                <i class="fa-solid fa-scroll"></i> 認證測驗考驗
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 lg:p-8">
+
+        <!-- Hero Section -->
+        <section class="relative rounded-2xl overflow-hidden mb-8 epic-gradient border border-emerald-500/30 p-6 md:p-10 shadow-2xl">
+            <div class="absolute -right-10 -bottom-10 opacity-10 text-emerald-300 text-9xl font-cinzel pointer-events-none">
+                <i class="fa-solid fa-anchor"></i>
+            </div>
+            <div class="relative z-10 max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold mb-4">
+                    <i class="fa-solid fa-earth-americas"></i> ISO 14001 國際環境管理系統標準
+                </div>
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+                    展開您的 <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-amber-300">ISO 14001</span> 奧德賽永續航線
+                </h2>
+                <p class="text-slate-300 text-base md:text-lg mb-6 leading-relaxed">
+                    將荷馬史詩《奧德賽》英雄奧德修斯穿越風暴與怪物返航伊薩卡的冒險，融合 ISO 14001 的 PDCA 循環與條款細節（包含最新氣候變遷考量）。透過互動式章節學習、風險考量面模擬矩陣，邁向環境永續領導者之證！
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="switchTab('journey')" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-solid fa-play"></i> 開啟航程學習
+                    </button>
+                    <button onclick="switchTab('quiz')" class="bg-slate-800/80 hover:bg-slate-700 text-amber-300 border border-amber-500/40 font-bold px-6 py-3 rounded-xl shadow-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-award"></i> 挑戰 20 題認證測驗
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 1: Epic Odyssey Chapter Journey -->
+        <section id="tab-journey" class="tab-content space-y-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <h3 class="text-2xl font-bold text-emerald-400 flex items-center gap-3">
+                        <i class="fa-solid fa-map-location-dot"></i> ISO 14001 奧德賽七大史詩章節
+                    </h3>
+                    <p class="text-slate-400 text-sm mt-1">點擊下方航海圖章節，深入探索 ISO 14001 各大條款核心精神與實務解析</p>
+                </div>
+                <div class="text-xs text-slate-400 bg-slate-900 px-3 py-2 rounded-lg border border-slate-800">
+                    <span class="text-emerald-400 font-bold">學習進度：</span> <span id="journey-progress-text">0 / 7 章節</span>
+                </div>
+            </div>
+
+            <!-- Chapter Timeline Navigator -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3" id="chapter-nav-grid">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Active Chapter Detailed Display -->
+            <div id="active-chapter-card" class="glass-card rounded-2xl p-6 md:p-8 border border-emerald-500/30 transition-all">
+                <!-- Dynamic Content Injected via JS -->
+            </div>
+        </section>
+
+        <!-- TAB 2: PDCA Compass & Aspects Matrix Tool -->
+        <section id="tab-pdca" class="tab-content hidden space-y-8">
+            <div class="border-b border-slate-800 pb-4">
+                <h3 class="text-2xl font-bold text-emerald-400 flex items-center gap-3">
+                    <i class="fa-solid fa-compass-drafting"></i> PDCA 永續羅盤與實務管理工具
+                </h3>
+                <p class="text-slate-400 text-sm mt-1">掌握 Plan-Do-Check-Act 動態持續改善機制，並透過線上矩陣模擬環境考量面評估</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Interactive PDCA Wheel (5 cols) -->
+                <div class="lg:col-span-5 glass-card rounded-2xl p-6 flex flex-col items-center justify-center text-center">
+                    <h4 class="text-lg font-bold text-amber-400 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-arrows-spin"></i> ISO 14001 PDCA 永續互動羅盤
+                    </h4>
+                    <p class="text-xs text-slate-400 mb-6">點擊羅盤各象限，查看對應之 ISO 14001 規範條款</p>
+
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-slate-700 flex items-center justify-center p-2 shadow-2xl bg-slate-900">
+                        <!-- Compass Center -->
+                        <div class="absolute z-20 w-24 h-24 rounded-full bg-slate-950 border-2 border-amber-400 flex flex-col items-center justify-center shadow-inner p-2 cursor-pointer" onclick="updatePDCADetail('center')">
+                            <i class="fa-solid fa-leaf text-emerald-400 text-2xl mb-1"></i>
+                            <span class="text-xs font-bold text-amber-300">Clause 5</span>
+                            <span class="text-[10px] text-slate-400">領導統御</span>
+                        </div>
+
+                        <!-- Quadrant 1: PLAN (Top Right) -->
+                        <button onclick="updatePDCADetail('plan')" class="absolute top-2 right-2 w-28 h-28 md:w-36 md:h-36 bg-emerald-900/60 hover:bg-emerald-700/80 rounded-tr-full border-b-2 border-l-2 border-slate-800 flex flex-col items-end justify-start p-4 transition group">
+                            <span class="font-extrabold text-emerald-300 text-sm group-hover:scale-110 transition">P - 規劃</span>
+                            <span class="text-[10px] text-slate-300">Clause 4, 6</span>
+                        </button>
+
+                        <!-- Quadrant 2: DO (Bottom Right) -->
+                        <button onclick="updatePDCADetail('do')" class="absolute bottom-2 right-2 w-28 h-28 md:w-36 md:h-36 bg-teal-900/60 hover:bg-teal-700/80 rounded-br-full border-t-2 border-l-2 border-slate-800 flex flex-col items-end justify-end p-4 transition group">
+                            <span class="font-extrabold text-teal-300 text-sm group-hover:scale-110 transition">D - 支援與運作</span>
+                            <span class="text-[10px] text-slate-300">Clause 7, 8</span>
+                        </button>
+
+                        <!-- Quadrant 3: CHECK (Bottom Left) -->
+                        <button onclick="updatePDCADetail('check')" class="absolute bottom-2 left-2 w-28 h-28 md:w-36 md:h-36 bg-sky-900/60 hover:bg-sky-700/80 rounded-bl-full border-t-2 border-r-2 border-slate-800 flex flex-col items-start justify-end p-4 transition group">
+                            <span class="font-extrabold text-sky-300 text-sm group-hover:scale-110 transition">C - 績效評估</span>
+                            <span class="text-[10px] text-slate-300">Clause 9</span>
+                        </button>
+
+                        <!-- Quadrant 4: ACT (Top Left) -->
+                        <button onclick="updatePDCADetail('act')" class="absolute top-2 left-2 w-28 h-28 md:w-36 md:h-36 bg-amber-900/60 hover:bg-amber-700/80 rounded-tl-full border-b-2 border-r-2 border-slate-800 flex flex-col items-start justify-start p-4 transition group">
+                            <span class="font-extrabold text-amber-300 text-sm group-hover:scale-110 transition">A - 改善提昇</span>
+                            <span class="text-[10px] text-slate-300">Clause 10</span>
+                        </button>
+                    </div>
+
+                    <div id="pdca-info-box" class="mt-6 p-4 rounded-xl bg-slate-900/90 border border-slate-800 w-full text-left">
+                        <h5 id="pdca-title" class="font-bold text-emerald-400 text-base mb-1">點擊羅盤區塊查看詳情</h5>
+                        <p id="pdca-desc" class="text-xs text-slate-300 leading-relaxed">PDCA 是 ISO 14001 環境管理系統運作的的核心動能。條款 5 領導統御地位於動能的核心中心，驅動循環運轉。</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Aspect & Impact Assessment Calculator (7 cols) -->
+                <div class="lg:col-span-7 glass-card rounded-2xl p-6 border border-emerald-500/20 flex flex-col">
+                    <h4 class="text-lg font-bold text-emerald-300 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-calculator"></i> 條款 6.1.2 實務工具：環境考量面與衝擊顯著性評估模擬器
+                    </h4>
+                    <p class="text-xs text-slate-400 mb-4">輸入作業活動，系統將依據「發生頻率 × 衝擊嚴重度」評估是否屬於「重大環境考量面（Significant Environmental Aspect）」。</p>
+
+                    <form id="aspect-form" onsubmit="calculateAspectImpact(event)" class="space-y-4 mb-6 bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">作業活動 / 作業流程</label>
+                                <input type="text" id="input-activity" placeholder="例如：船隻維修塗漆 / 工廠鍋爐燃燒" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">環境考量面 (Cause)</label>
+                                <input type="text" id="input-aspect" placeholder="例如：揮發性有機物(VOCs)排放" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">環境衝擊 (Effect)</label>
+                                <input type="text" id="input-impact" placeholder="例如：空氣污染 / 溫室效應" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">發生頻率 (1-5分)</label>
+                                <select id="input-frequency" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
+                                    <option value="1">1 - 極低 (每年一次以下)</option>
+                                    <option value="2">2 - 低 (每季一次)</option>
+                                    <option value="3" selected>3 - 中等 (每月一次)</option>
+                                    <option value="4">4 - 高 (每週一次)</option>
+                                    <option value="5">5 - 極高 (日常持續發生)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1">衝擊嚴重度 (1-5分)</label>
+                                <select id="input-severity" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
+                                    <option value="1">1 - 微弱 (局部輕微影響)</option>
+                                    <option value="2">2 - 輕微 (可即時控制)</option>
+                                    <option value="3" selected>3 - 中度 (影響廠區內環境)</option>
+                                    <option value="4">4 - 嚴重 (影響周邊社區/觸法風險)</option>
+                                    <option value="5">5 - 極嚴重 (不可逆大生態災難)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-lg text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bolt"></i> 計算風險值與判定顯著性
+                        </button>
+                    </form>
+
+                    <!-- Evaluation Matrix Table -->
+                    <div class="overflow-x-auto flex-grow">
+                        <table class="w-full text-xs text-left text-slate-300">
+                            <thead class="bg-slate-900 text-slate-400 font-semibold border-b border-slate-800">
+                                <tr>
+                                    <th class="p-2">作業活動</th>
+                                    <th class="p-2">考量面 (因)</th>
+                                    <th class="p-2">衝擊 (果)</th>
+                                    <th class="p-2 text-center">分數</th>
+                                    <th class="p-2 text-center">顯著性判定</th>
+                                </tr>
+                            </thead>
+                            <tbody id="aspects-table-body" class="divide-y divide-slate-800">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: Questions Knowledge Bank Reference -->
+        <section id="tab-knowledge" class="tab-content hidden space-y-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <h3 class="text-2xl font-bold text-emerald-400 flex items-center gap-3">
+                        <i class="fa-solid fa-book-bookmark"></i> ISO 14001 知識寶庫
+                    </h3>
+                    <p class="text-slate-400 text-sm mt-1">預習並複習 ISO 14001:2026/2015 完整考試題庫解析與條款指南</p>
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="knowledge-search" oninput="filterKnowledgeBase()" placeholder="搜尋關鍵字或條款 (如 6.1.2)..." class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500 w-64">
+                </div>
+            </div>
+
+            <div id="knowledge-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- TAB 4: Quiz & Certificate System -->
+        <section id="tab-quiz" class="tab-content hidden space-y-8">
+            <div class="border-b border-slate-800 pb-4 flex items-center justify-between flex-wrap gap-4">
+                <div>
+                    <h3 class="text-2xl font-bold text-amber-400 flex items-center gap-3">
+                        <i class="fa-solid fa-scroll"></i> ISO 14001 奧德賽航海認證測驗
+                    </h3>
+                    <p class="text-slate-400 text-sm mt-1">隨機從 45 題庫選取 20 題，每題 5 分，滿分 100 分</p>
+                </div>
+                <div id="quiz-badges-info" class="flex gap-3 text-xs">
+                    <span class="bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                        <i class="fa-solid fa-medal"></i> ≥ 80分：中階環境航海家證書
+                    </span>
+                    <span class="bg-amber-900/60 border border-amber-500/40 text-amber-300 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                        <i class="fa-solid fa-crown"></i> ≥ 90分 + 分享：尊爵高級環境艦長證書
+                    </span>
+                </div>
+            </div>
+
+            <!-- Quiz Start State Screen -->
+            <div id="quiz-start-screen" class="glass-card rounded-2xl p-8 text-center max-w-2xl mx-auto border border-amber-500/30">
+                <div class="w-20 h-20 bg-amber-500/20 border-2 border-amber-400 rounded-full flex items-center justify-center mx-auto mb-4 text-amber-400 text-3xl">
+                    <i class="fa-solid fa-helm-steering"></i>
+                </div>
+                <h4 class="text-2xl font-bold text-white mb-2">準備好接受波塞頓與宙斯的永續考驗了嗎？</h4>
+                <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                    測驗包含 20 道題選擇題，題庫涵蓋 ISO 14001 環境管理體系全範疇、氣候變遷考量面、生命週期思考、風險控制與內部稽核。
+                </p>
+                <div class="mb-6 bg-slate-900/80 p-4 rounded-xl text-left border border-slate-800 space-y-2 text-xs text-slate-300">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> 題數：20 題 (抽自 45 題完整題庫)</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> 及格標準：80 分 (答對 16 題) 取得中階認證</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> 尊爵標準：90 分 (答對 18 題) 並分享至社群媒體解鎖最高榮譽</div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-xs font-semibold text-slate-300 mb-2 text-left">請輸入領證學員姓名 (中英文皆可)：</label>
+                    <input type="text" id="user-name-input" placeholder="例如：張永續 / Captain Odysseus" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-slate-100 font-bold focus:outline-none focus:border-amber-400 text-center">
+                </div>
+
+                <button onclick="startQuiz()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-black text-lg py-3.5 rounded-xl shadow-xl transition transform hover:scale-[1.01] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-ship"></i> 開始抽題測驗
+                </button>
+            </div>
+
+            <!-- Active Quiz Screen -->
+            <div id="quiz-active-screen" class="hidden space-y-6">
+                <!-- Quiz Progress Bar Header -->
+                <div class="glass-card p-4 rounded-xl flex items-center justify-between gap-4 border border-slate-800">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs text-slate-400">學員：<strong id="display-user-name" class="text-amber-400">---</strong></span>
+                        <span class="text-slate-600">|</span>
+                        <span class="text-xs text-slate-400">當前進度：<strong id="quiz-question-counter" class="text-emerald-400">1 / 20</strong></span>
+                    </div>
+                    <div class="w-1/3 bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="bg-gradient-to-r from-emerald-400 to-amber-400 h-full transition-all duration-300 w-0"></div>
+                    </div>
+                </div>
+
+                <!-- Current Question Card -->
+                <div id="quiz-question-card" class="glass-card rounded-2xl p-6 md:p-8 border border-slate-800">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- Quiz Navigation Buttons -->
+                <div class="flex justify-between items-center">
+                    <button onclick="prevQuestion()" id="quiz-prev-btn" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-5 py-2.5 rounded-xl text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+                        <i class="fa-solid fa-arrow-left"></i> 上一題
+                    </button>
+                    <button onclick="nextQuestion()" id="quiz-next-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
+                        下一題 <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button onclick="submitQuiz()" id="quiz-submit-btn" class="hidden bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-8 py-2.5 rounded-xl text-sm transition shadow-lg">
+                        <i class="fa-solid fa-paper-plane"></i> 提交測驗算分
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Result & Certificate Screen -->
+            <div id="quiz-result-screen" class="hidden space-y-8">
+                <div id="result-summary-card" class="glass-card rounded-2xl p-8 border text-center max-w-3xl mx-auto">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- Certificate Display Area -->
+                <div id="certificate-wrapper" class="hidden space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <h4 class="text-xl font-bold text-amber-400 flex items-center gap-2">
+                            <i class="fa-solid fa-certificate"></i> ISO 14001 榮譽證書預覽
+                        </h4>
+                        <div class="flex gap-3">
+                            <button type="button" onclick="event.preventDefault(); shareToSocialMedia();" id="social-share-btn" class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-4 py-2 rounded-lg text-xs transition flex items-center gap-2">
+                                <i class="fa-brands fa-share-nodes"></i> 社群分享解鎖高級證書
+                            </button>
+                            <button id="download-cert-btn" onclick="downloadCertificate()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-lg text-xs transition flex items-center gap-2">
+                                <i class="fa-solid fa-download"></i> 下載高清 PNG 證書
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Container -->
+                    <div class="relative flex justify-center overflow-x-auto p-2 bg-slate-900 rounded-2xl border border-slate-800 shadow-2xl">
+                        <canvas id="cert-canvas" width="1000" height="700" class="max-w-full h-auto rounded-lg shadow-lg"></canvas>
+                        <div id="senior-lock-banner" class="hidden absolute bottom-6 left-1/2 -translate-x-1/2 bg-slate-950/90 border border-amber-400/60 text-amber-300 px-5 py-2.5 rounded-full text-xs font-bold shadow-xl flex items-center gap-2 backdrop-blur-md">
+                            <i class="fa-solid fa-lock text-amber-400"></i> 目前為中階預覽版，完成社群分享即可解鎖「尊爵黑金高級證書」並開放下載！
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-card border-t border-slate-800 mt-12 py-6 px-4 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto space-y-2">
+            <p>ISO 14001：2026 環境管理系統 奧德賽永續航程互動教學網 | 荷馬史詩特企版</p>
+            <p class="text-slate-600">符合 ISO 14001:2015 / ISO 14001:2026 氣候變遷修正案架構基準 | 系統由 HTML5/Tailwind/Canvas 驅動</p>
+        </div>
+    </footer>
+
+    <script>
+        // Global App State
+        let currentTab = 'journey';
+        let activeChapterIndex = 0;
+        let learnedChapters = new Set([0]);
+
+        // Quiz State
+        let userName = "學員";
+        let activeQuizQuestions = [];
+        let userAnswers = {}; // { questionIndex: selectedOptionIndex }
+        let currentQuestionIndex = 0;
+        let finalScore = 0;
+        let isSharedToSocial = false;
+        let unlockedCertType = null; // 'intermediate' or 'senior'
+
+        /* ==========================================================================
+           1. ODYSSEY CHAPTERS DATA (Mapped to ISO 14001 Clauses 4 - 10)
+           ========================================================================== */
+        const CHAPTERS_DATA = [
+            {
+                id: 4,
+                title: "第一章：特洛伊出征與諸神情勢",
+                clause: "Clause 4：組織環境 (Context of the Organization)",
+                odysseyTheme: "特洛伊戰爭結束後，奧德修斯率艦隊啟航返鄉。在啟航前，他必須審視海洋氣候、諸神（波塞頓、雅典娜）的態度、船員的士氣以及沿途怪物的威脅。",
+                isoCore: "組織必須確定與其宗旨相關的內部和外部議題，並識別相關利害關係人（Stakeholders）的需求與期望，且包含最新「氣候變遷因素」評估。",
+                details: [
+                    { title: "4.1 理解組織及其環境", desc: "如同觀測海象與天氣，組織需評估影響其環境永續目標的外部（如氣候變遷法規、經濟狀況）與內部議題（如企業文化、製程技術）。" },
+                    { title: "4.2 理解利害關係人之需求與期望", desc: "奧德修斯需顧及船員、希臘神祇、沿岸居民的需求；企業則需關注客戶、政府主管機關、社區居民與投資人的環境期待。" },
+                    { title: "4.3 確定環境管理系統範疇", desc: "劃定艦隊航行的海域邊界。企業需明確界定 EMS 涵蓋之廠區範圍、活動與產品生命週期邊界。" },
+                    { title: "4.4 環境管理系統 (EMS)", desc: "建立、實施、維持並持續改善環境管理系統，作為整趟奧德賽航程的運作架構。" }
+                ],
+                example: "台積電或蘋果供應鏈在確定 ISO 14001 範疇時，除了評估工廠廢水排放，還需將全球極端氣候（缺水、高溫）風險納入 Clause 4.1 議題中。"
+            },
+            {
+                id: 5,
+                title: "第二章：奧德修斯的領航宣誓",
+                clause: "Clause 5：領導統御 (Leadership)",
+                odysseyTheme: "作為艦長，奧德修斯親自掌控船舵，發誓將每位船員安全送回伊薩卡。他賦予大副與水手明確職責，確立嚴格的航行戒律。",
+                isoCore: "最高管理階層（Top Management）必須對環境管理系統展現領導力與承諾，制定環境政策，並確保資源到位與職責分工。",
+                details: [
+                    { title: "5.1 領導力與承諾", desc: "最高管理者不能只靠口頭宣示，必須親自將 EMS 融入企業核心商業戰略，承擔系統有效性之責任。" },
+                    { title: "5.2 環境政策 (Environmental Policy)", desc: "艦隊的「航行誓言」。必須包含：保護環境（含污染預防）、符合合規義務、持續改善 EMS 的承諾。" },
+                    { title: "5.3 組織角色、職務責任與權限", desc: "明確指定專責人員（如環境安全主管），確保 EMS 符合標準並向最高管理階層報告績效。" }
+                ],
+                example: "企業 CEO 簽署 Publish 綠色環境政策宣言，並在每季度董事會中審查碳減排與污染防制成效。"
+            },
+            {
+                id: 6,
+                title: "第三章：獨眼巨人與海怪航線地圖",
+                clause: "Clause 6：規劃 (Planning)",
+                odysseyTheme: "駛入未知海域前，奧德修斯必須在地圖上記錄「獨眼巨人波力斐摩斯」與「斯庫拉海怪」的潛伏點，規劃應對策劃與預備方案。",
+                isoCore: "識別風險與機會、鑑定「環境考量面（Environmental Aspects）」及其「環境衝擊」、釐清「合規義務（Compliance Obligations）」並設定可量化的環境目標。",
+                details: [
+                    { title: "6.1.1 風險與機會之應對", desc: "評估可能影響 EMS 預期結果的極端風險（如法規突變、極端暴雨造成廠區淹水）。" },
+                    { title: "6.1.2 環境考量面 (Aspects & Impacts)", desc: "分析企業活動中會與環境互動的要素（如用電、廢氣、化學品洩漏），並評估其顯著衝擊。" },
+                    { title: "6.1.3 合規義務", desc: "確定並取得適用於企業的環保法規與客戶綠色規範要求。" },
+                    { title: "6.2 環境目標及其規劃", desc: "設定具體可測量的 SMART 目標（如 2026 年底前工廠節能 10%），並規劃「誰來做、做什麼、何時完成」。" }
+                ],
+                example: "工廠將「廢油漆罐處置」判定為重大環境考量面（Aspect），其衝擊為土壤與水體污染，據此制定合規回收計畫。"
+            },
+            {
+                id: 7,
+                title: "第四章：太陽神補給與神草賜福",
+                clause: "Clause 7：支援 (Support)",
+                odysseyTheme: "奧德修斯從赫爾墨斯神手中接過解毒草藥 Moly，獲得抗衡喀爾刻魔法的知識；同時準備糧食、修繕木船並建立隊伍間的信號煙火。",
+                isoCore: "提供實現 EMS 所需的資源、能力（Competence）、意識（Awareness）、溝通（Communication）以及文件化資訊（Documented Information）管控。",
+                details: [
+                    { title: "7.1 資源 (Resources)", desc: "提供人力、基礎設施、技術與財務支持以建立並維運 EMS。" },
+                    { title: "7.2 能力與 7.3 意識", desc: "確保執行環境工作人員具備相應教育訓練；全員需瞭解環境政策及違反 SOP 的衝擊。" },
+                    { title: "7.4 內部與外部溝通", desc: "建立環境資訊傳遞管道（如定期發布 CSR 永續報告書、內部環保宣導）。" },
+                    { title: "7.5 文件化資訊", desc: "妥善制定、更新與管制作業標準書（SOP）、監測紀錄與稽核報告。" }
+                ],
+                example: "對危險化學品操作人員進行 spill kit 洩漏應急處理培訓（7.2），並將最新廢棄物聯單歸檔備查（7.5）。"
+            },
+            {
+                id: 8,
+                title: "第五章：穿越卡律布狄斯大漩渦",
+                clause: "Clause 8：運作 (Operation)",
+                odysseyTheme: "面對大漩渦卡律布狄斯與海怪，船員按照標準應對 SOP 划槳，並備妥船隻急救設備，隨時準備應對船隻破洞等緊急狀況。",
+                isoCore: "實施作業管制（Operational Control），融入「生命週期觀點（Life Cycle Perspective）」，並建立「緊急應變準備與響應機制」。",
+                details: [
+                    { title: "8.1 運作規劃與管制", desc: "透過明確的 SOP 與維護程序管制日常污染源；在產品設計與採購階段即納入生命週期考量。" },
+                    { title: "8.2 緊急應變準備與響應", desc: "針對潛在事故（如毒氣洩漏、火災）建立預防及應變程序，並定期進行實地演練。" }
+                ],
+                example: "半導體廠每年舉辦化學品洩漏演習（8.2），並在綠色採購中要求供應商提供 REACH/RoHS 檢驗報告（8.1）。"
+            },
+            {
+                id: 9,
+                title: "第六章：賽壬之歌與先知預言",
+                clause: "Clause 9：績效評估 (Performance Evaluation)",
+                odysseyTheme: "奧德修斯把自己綁在桅杆上聆聽海妖賽壬的歌聲以獲取情報，並前往冥界向先知提瑞西阿斯請教，審視整趟航程的得失。",
+                isoCore: "監視、量測、分析與評估（Monitoring & Measurement）、遵行性評估（Compliance Evaluation）、內部稽核（Internal Audit）及管理審查（Management Review）。",
+                details: [
+                    { title: "9.1 監視、量測、分析與評估", desc: "定期測量廢水 COD 值、廢氣排放濃度，並維護校正量測設備。" },
+                    { title: "9.1.2 遵行性評估", desc: "定期確認企業是否 100% 遵守相關環保法規。" },
+                    { title: "9.2 內部稽核", desc: "由獨立稽核員定期檢查 EMS 是否符合 ISO 14001 標準與企業自身規範。" },
+                    { title: "9.3 管理審查", desc: "高階管理者每年定期開會，審查環境績效、目標達成率與改善建議。" }
+                ],
+                example: "每季由 EHS 部門對工廠空氣排放進行第三方檢測，每年底召開總經理親自主持的 ISO 14001 管理審查會議。"
+            },
+            {
+                id: 10,
+                title: "第七章：奪回伊薩卡與重建榮耀",
+                clause: "Clause 10：改善 (Improvement)",
+                odysseyTheme: "奧德修斯順利返抵故鄉伊薩卡，清掃宮殿中的混亂求婚者，總結歷經萬難的教訓，建構更加堅固永續的伊薩卡王國。",
+                isoCore: "針對不符合事項（Nonconformity）採取矯正措施（Corrective Action），並推動系統之「持續改善（Continual Improvement）」。",
+                details: [
+                    { title: "10.1 總則與不符合事項", desc: "當發生環境違規或偏差時，立即採取行動控制與糾正。" },
+                    { title: "10.2 矯正措施", desc: "深入調查事件根因（Root Cause），採取防止再次發生的矯正行動。" },
+                    { title: "10.3 持續改善", desc: "不斷提升 EMS 之適當性、妥適性與有效性，追求更卓越的環境績效。" }
+                ],
+                example: "工廠發生雨水溝油污污染事件，立即佈放資材清理，並追查根因發現為廢油桶破損，隨後更換雙層防溢堤並納入日常巡檢 SOP。"
+            }
+        ];
+
+        /* ==========================================================================
+           2. 45 FULL QUESTIONS BANK (Covering ISO 14001 Comprehensive Scope)
+           ========================================================================== */
+        const QUESTIONS_BANK = [
+            {
+                id: 1,
+                clause: "Clause 3 / General",
+                question: "ISO 14001 標準的核心目的為何？",
+                options: ["確保企業利潤最大化", "提供組織預防污染與保護環境的管理架構", "代替國家環保法規", "僅用於宣傳公關形象"],
+                answer: 1,
+                explanation: "ISO 14001 旨在提供企業一套系統化的環境管理體系（EMS），協助保護環境並回應變化的環境狀況。"
+            },
+            {
+                id: 2,
+                clause: "Clause 4.1",
+                question: "ISO 14001:2026/2015 中，組織在評估外部環境脈絡時，下列何者為近年必須特別納入考量的要素？",
+                options: ["氣候變遷 (Climate Change) 之影響與適應", "員工作息時間", "辦公室裝潢風格", "社群媒體貼文數量"],
+                answer: 0,
+                explanation: "依據 ISO 2024 氣候變遷修正條文，組織在 Clause 4.1 必須明確評估氣候變遷是否為相關議題。"
+            },
+            {
+                id: 3,
+                clause: "Clause 6.1.2",
+                question: "什麼是「環境考量面 (Environmental Aspect)」？",
+                options: ["組織活動中會與環境產生互動的要素 (因)", "環境對企業造成的經濟損失", "環保局頒發的獎牌", "最終造成的環境變化 (果)"],
+                answer: 0,
+                explanation: "環境考量面是「原因」（如廢氣排放），而環境衝擊（Impact）是「結果」（如空氣污染）。"
+            },
+            {
+                id: 4,
+                clause: "Clause 5.2",
+                question: "下列何者「非」ISO 14001 環境政策 (Environmental Policy) 的強制承諾內容？",
+                options: ["保護環境與預防污染", "符合合規義務", "持續改善環境管理系統", "保證每年營業額成長 20%"],
+                answer: 3,
+                explanation: "環境政策必須包含保護環境、合規義務與持續改善三大承諾，營業額非 EMS 範疇。"
+            },
+            {
+                id: 5,
+                clause: "Clause 6.1.3",
+                question: "關於「合規義務 (Compliance Obligations)」，下列敘述何者正確？",
+                options: ["僅包含國家強制性環保法律", "包含法律法規以及組織同意遵守的利害關係人要求", "如果太困難可以申請豁免", "只需口頭答應即可，不需要文件化"],
+                answer: 1,
+                explanation: "合規義務包含強制性法規與組織承諾遵守的自願性條款（如客戶規範、產業協定）。"
+            },
+            {
+                id: 6,
+                clause: "Clause 8.1",
+                question: "ISO 14001 強調在運作管制中應融入何種思考角度？",
+                options: ["生命週期觀點 (Life Cycle Perspective)", "純財務成本觀點", "短期銷售觀點", "單點作業觀點"],
+                answer: 0,
+                explanation: "條款 8.1 要求在採購、設計、運送、使用至廢棄階段均需考慮生命週期衝擊。"
+            },
+            {
+                id: 7,
+                clause: "Clause 9.2",
+                question: "關於「內部稽核 (Internal Audit)」，下列何者為重要原則？",
+                options: ["稽核員可以稽核自己負責的工作以提高效率", "稽核員應具備客觀性與公正性", "稽核頻率必須每天進行", "稽核發現缺失應隱瞞不報"],
+                answer: 1,
+                explanation: "條款 9.2 規定稽核員選派應確保稽核過程之客觀性與公正性（不可球員兼裁判）。"
+            },
+            {
+                id: 8,
+                clause: "Clause 10.2",
+                question: "當發生不符合事項（如化學品洩漏）時，組織首要行動與後續重點為何？",
+                options: ["掩蓋現場並懲處員工", "立即採取行動控制處置，並調查根本原因執行矯正措施", "無視問題等待下次稽核", "直接更換全廠設備"],
+                answer: 1,
+                explanation: "發生不符事項時，需先遏止與控制，隨後進行根因分析（Root Cause）以防再發。"
+            },
+            {
+                id: 9,
+                clause: "Clause 4.2",
+                question: "在「理解利害關係人之需求與期望」中，下列何者可能成為組織的合規義務？",
+                options: ["客戶提出的綠色供應鏈標準", "周邊居民對降低噪音的要求", "主管機關頒佈的排放標準", "以上皆是"],
+                answer: 3,
+                explanation: "法規、客戶要求與社區公約只要被組織接受，均成為合規義務。"
+            },
+            {
+                id: 10,
+                clause: "Clause 5.1",
+                question: "最高管理階層（Top Management）在 ISO 14001 中的職責為何？",
+                options: ["全部委託顧問公司處理", "親自展現領導力並對 EMS 的有效性負責", "僅負責簽署文件，不參與審查", "只要出資即可"],
+                answer: 1,
+                explanation: "ISO 14001 強化了高層領導責任，高層需為 EMS 的成功執行承擔最終責任。"
+            },
+            {
+                id: 11,
+                clause: "Clause 6.2",
+                question: "組織設定環境目標時，下列何者「不符合」SMART 原則？",
+                options: ["盡量減少污染", "於 2026 年 12 月前降低全廠用水量 8%", "於今年底前完成 100% 員工環保教育訓練", "於六個月內降低廢棄物產生量 5%"],
+                answer: 0,
+                explanation: "「盡量減少污染」過於模糊，環境目標應儘可能具備可測量性（Measurable）。"
+            },
+            {
+                id: 12,
+                clause: "Clause 7.2",
+                question: "確保從事可能造成重大環境衝擊工作的人員具備能力，其基礎不包括：",
+                options: ["適當的教育 (Education)", "適當的訓練 (Training)", "適當的經驗 (Experience)", "個人的家庭背景"],
+                answer: 3,
+                explanation: "能力判定基於教育、訓練或經驗，家庭背景與工作能力無關。"
+            },
+            {
+                id: 13,
+                clause: "Clause 7.4",
+                question: "關於環境溝通（Communication），組織應建立何種機制？",
+                options: ["僅內部溝通，謝絕外部詢問", "回應外部環境關切的內部與外部溝通流程", "所有商業機密均向公眾公開", "禁止員工討論環境問題"],
+                answer: 1,
+                explanation: "條款 7.4 要求建立與 EMS 相關的內外部溝通流程。"
+            },
+            {
+                id: 14,
+                clause: "Clause 8.2",
+                question: "緊急應變準備與響應程序，關鍵要求之一為何？",
+                options: ["發生事故時先開會討論責任", "定期測試演練應變程序（在可行情況下）", "將所有責任推給消防隊", "演練會浪費時間故不建議實施"],
+                answer: 1,
+                explanation: "條款 8.2 要求組織應定期測試（演練）預防與應變處置程序。"
+            },
+            {
+                id: 15,
+                clause: "Clause 9.3",
+                question: "管理審查（Management Review）的召開頻率與主持人通常為？",
+                options: ["由基層員工每週召開", "由最高管理階層定期（通常每年至少一次）召開", "由外部驗證機構每月召開", "不需要召開"],
+                answer: 1,
+                explanation: "高階管理者必須於評估間隔期間審查組織之 EMS，以確保其持續的適合性、妥適性及有效性。"
+            },
+            {
+                id: 16,
+                clause: "Clause 3.2.1",
+                question: "什麼是「環境衝擊 (Environmental Impact)」？",
+                options: ["對環境造成的任何有害或有利的改變 (結果)", "企業經營的財務風險", "環保團體的抗議行動", "工廠使用的原料化學成分"],
+                answer: 0,
+                explanation: "衝擊是環境改變的結果（如水質惡化或植被恢復），可為正面或負面。"
+            },
+            {
+                id: 17,
+                clause: "Clause 4.3",
+                question: "界定 ISO 14001 範疇時，組織需考慮的因素不包含：",
+                options: ["外部與內部議題 (4.1)", "合規義務 (4.2)", "組織的實體邊界與活動", "競業對手的內部財務報表"],
+                answer: 3,
+                explanation: "界定 EMS 範疇時需考量環境脈絡、利害關係人與自身營運邊界，無關競業財務報表。"
+            },
+            {
+                id: 18,
+                clause: "Clause 5.3",
+                question: "組織最高管理階層應分配權責，以確保：",
+                options: ["EMS 符合 ISO 14001 標準之要求", "向最高管理者報告 EMS 的績效", "以上皆是", "以上皆非"],
+                answer: 2,
+                explanation: "高層需明確指派權責以維繫系統合規並向高層報告績效。"
+            },
+            {
+                id: 19,
+                clause: "Clause 6.1.1",
+                question: "規劃 EMS 時，識別「風險與機會」的目的何在？",
+                options: ["確保 EMS 能達成預期結果", "預防或減少不必要的影響", "實現持續改善", "以上皆是"],
+                answer: 3,
+                explanation: "確定風險與機會旨在給予 EMS 預防保護、降低不良影響並促進改善。"
+            },
+            {
+                id: 20,
+                clause: "Clause 20 / Aspects",
+                question: "在鑑定環境考量面時，應考慮哪些狀態下的活動？",
+                options: ["僅考慮正常營運狀態", "正常、異常（如開停機）及緊急狀態（如火災化學品洩漏）", "僅考慮緊急狀態", "僅考慮過往已發生的狀態"],
+                answer: 1,
+                explanation: "考量面評估必須涵蓋正常、異常（Startup/Shutdown）與潛在緊急狀態。"
+            },
+            {
+                id: 21,
+                clause: "Clause 7.1",
+                question: "EMS 所需的資源不包含下列何者？",
+                options: ["人力資源與專業技能", "基礎設施（如廢水處理廠）", "財務預算", "不合法排污的賄賂資金"],
+                answer: 3,
+                explanation: "資源包含人力、專長、技術、設施與資金。"
+            },
+            {
+                id: 22,
+                clause: "Clause 7.3",
+                question: "組織應確保在其控制下工作的人員瞭解：",
+                options: ["環境政策", "與其工作相關的重大環境考量面", "未遵循 EMS 要求的後果", "以上皆是"],
+                answer: 3,
+                explanation: "意識（Awareness）要求全員瞭解政策、個人衝擊貢獻及未遵循之風險。"
+            },
+            {
+                id: 23,
+                clause: "Clause 7.5.3",
+                question: "管制「文件化資訊」時，下列何者不是必要的活動？",
+                options: ["分發、存取與檢索", "妥善儲存與保護", "版本與變更管制", "將所有機密文件刊登於新聞媒體"],
+                answer: 3,
+                explanation: "文件控制旨在確保使用最新有效版本並防止誤用或洩漏，而非盲目公開。"
+            },
+            {
+                id: 24,
+                clause: "Clause 8.1",
+                question: "當組織將某些運作外包（Outsourcing）時，組織對該外包過程：",
+                options: ["完全不需承擔任何環境責任", "仍應進行管制或施加影響", "應直接勒令外包商停業", "假裝不知道其污染行為"],
+                answer: 1,
+                explanation: "條款 8.1 規定組織應確保外包過程受到管制或施加影響。"
+            },
+            {
+                id: 25,
+                clause: "Clause 9.1.1",
+                question: "用於監視與量測環境績效的儀器（如廢水 pH 計），應如何管理？",
+                options: ["買來後終身不需校正", "應維持經校正或確認的量測設備", "壞了繼續憑感覺猜測數據", "僅在稽核當天開機"],
+                answer: 1,
+                explanation: "監測儀器必須定期進行校正或維護，並留存校正紀錄以確保數據準確。"
+            },
+            {
+                id: 26,
+                clause: "Clause 9.1.2",
+                question: "「遵行性評估 (Evaluation of Compliance)」的頻率應為：",
+                options: ["百年一次", "定期進行（視法規變動與組織狀況而定）", "發生重大罰款後才進行", "不需要進行"],
+                answer: 1,
+                explanation: "組織必須評估其符合合規義務的狀況，並保持評估結果之記錄。"
+            },
+            {
+                id: 27,
+                clause: "Clause 10.3",
+                question: "「持續改善 (Continual Improvement)」指的是：",
+                options: ["一步到位達到零污染", "不斷提升 EMS 之適當性與環境績效的循環過程", "每年換一套新的標準", "只在被檢舉時做改善"],
+                answer: 1,
+                explanation: "持續改善強調透過 PDCA 循環漸進式地提升整體環境績效。"
+            },
+            {
+                id: 28,
+                clause: "Clause 4.1",
+                question: "下列何者屬於組織的「內部議題」？",
+                options: ["國家環保署新頒布的碳費政策", "企業內部的文化、人員能力與技術設備", "全球國際油價波動", "鄰近社區的居民抗議"],
+                answer: 1,
+                explanation: "內部議題涵蓋企業內部的治理、結構、文化、技術與能力。"
+            },
+            {
+                id: 29,
+                clause: "Clause 6.1.2",
+                question: "當產品設計改變或引進新原料時，組織應該：",
+                options: ["忽略它，等明年再評估", "重新評估其可能產生的新環境考量面與衝擊", "隱瞞不讓環管人員知道", "直接廢棄 ISO 14001"],
+                answer: 1,
+                explanation: "變動（Planned Changes）發生時，必須及時識別與評估變更帶來的環境考量面。"
+            },
+            {
+                id: 30,
+                clause: "Clause 7.4.2",
+                question: "關於「內部溝通」，下列何者最佳？",
+                options: ["環境政策與目標只存於高層電腦中", "使各層級與職能人員能對 EMS 持續改善有所貢獻", "禁止員工對環境問題提出建議", "僅透過懲罰進行單向溝通"],
+                answer: 1,
+                explanation: "良好的內部溝通能促進全員參與與環境意識提升。"
+            },
+            {
+                id: 31,
+                clause: "Clause 8.2",
+                question: "當緊急狀況（如空污毒氣洩漏事故）發生後，組織應：",
+                options: ["採取行動減輕後果", "評估並於必要時檢討與修正緊急應變程序", "進行檢討報告與預防再發", "以上皆是"],
+                answer: 3,
+                explanation: "應變後需復原減輕衝擊，並檢討修正應變機制（PDCA 改善）。"
+            },
+            {
+                id: 32,
+                clause: "Clause 9.3",
+                question: "下列何者「非」管理審查的輸入（Input）資訊？",
+                options: ["以往管理審查指派行動項目的追蹤狀況", "重大環境考量面與風險", "員工的個人私人社交貼文", "環境目標的達成程度"],
+                answer: 2,
+                explanation: "管理審查輸入包括內外部議題變更、目標達成率、稽核結果等，不含員工私人貼文。"
+            },
+            {
+                id: 33,
+                clause: "Clause 10.2",
+                question: "矯正措施（Corrective Action）的核心目標是：",
+                options: ["尋找戰犯懲處員工", "消除不符合事項的根本原因以防止再發", "向媒體做公關危機處理", "修改數據使現場合規"],
+                answer: 1,
+                explanation: "矯正措施的本質在於 Root Cause Analysis，確保問題不再重複發生。"
+            },
+            {
+                id: 34,
+                clause: "Clause 3.4.11",
+                question: "ISO 14001 中「預防污染 (Prevention of Pollution)」手段不包括：",
+                options: ["源頭減量與過程控制", "物料替代與回收再利用", "將廢棄物偷排至無人海域", "採用清潔生產技術"],
+                answer: 2,
+                explanation: "預防污染包含源頭減量、再利用、處理等合法綠色手段，偷排屬於違法衝擊行為。"
+            },
+            {
+                id: 35,
+                clause: "Clause 6.1.4",
+                question: "組織規劃實施應對措施時，可將措施整合至：",
+                options: ["EMS 業務流程中", "其他商業管理流程中（如 ERP / 供應鏈管理）", "以上皆可", "以上皆不可"],
+                answer: 2,
+                explanation: "環境措施應儘量與企業原有營運流程（Business Processes）深度整合。"
+            },
+            {
+                id: 36,
+                clause: "Clause 7.5.1",
+                question: "ISO 14001 要求的文件化資訊數量應：",
+                options: ["越多越好，印成幾百本巨著", "適量，依組織規模、活動複雜性及人員能力而定", "絕對不能有任何紙本文件", "完全不需要任何文件"],
+                answer: 1,
+                explanation: "標準強調實質有效性，文件多寡取決於組織規模與營運複雜度。"
+            },
+            {
+                id: 37,
+                clause: "Clause 9.2.2",
+                question: "制定內部稽核計畫時，應考量：",
+                options: ["相關過程的環境重要性", "影響組織的變更", "先前稽核的結果", "以上皆是"],
+                answer: 3,
+                explanation: "稽核計畫應基於風險、過程重要性及歷史缺失動態調整。"
+            },
+            {
+                id: 38,
+                clause: "Clause 4.1 & Climate",
+                question: "當極端氣候造成工廠乾旱缺水威脅生產時，這屬於 ISO 14001 的：",
+                options: ["外部議題對組織造成的風險 (Risk)", "員工工作態度問題", "品質瑕疵事件", "無關緊要的小事"],
+                answer: 0,
+                explanation: "氣候變遷帶來的實體風險（物理風險）是典型的 Clause 4.1 外部環境議題。"
+            },
+            {
+                id: 39,
+                clause: "Clause 5.2",
+                question: "環境政策必須對誰公開/可取得？",
+                options: ["僅高階主管", "利害關係人（如大眾、客戶、員工）", "僅驗證機構稽核員", "列為最高國家機密"],
+                answer: 1,
+                explanation: "條款 5.2 規定環境政策必須可向利害關係人公開取得。"
+            },
+            {
+                id: 40,
+                clause: "Clause 6.2 text",
+                question: "環境目標應保持：",
+                options: ["文件化資訊", "與環境政策一致", "可量測（可行時）與被監視", "以上皆是"],
+                answer: 3,
+                explanation: "目標需文件化、與政策一致、具量測性並定期監督。"
+            },
+            {
+                id: 41,
+                clause: "Clause 8.1 procurement",
+                question: "在生命週期觀點下，組織採購產品或服務時應：",
+                options: ["只買最便宜的，不管污染", "建立適當的環境要求管制或溝通", "強制供應商搬遷", "完全不過問"],
+                answer: 1,
+                explanation: "採購過程需傳遞與落實環境規範（如綠色供應鏈評鑑）。"
+            },
+            {
+                id: 42,
+                clause: "Clause 9.1.1",
+                question: "組織應留存適當的文件化資訊，作為下列何者之證據？",
+                options: ["監視、量測、分析與評估的結果", "員工的薪資明細", "股東會出席名單", "辦公室零用金支出"],
+                answer: 0,
+                explanation: "監測與量測數據必須留存記錄以作為環境績效評價之證據。"
+            },
+            {
+                id: 43,
+                clause: "Clause 10.1",
+                question: "改善的機會可以透過下列何種途徑識別？",
+                options: ["管理審查輸出", "內部稽核與遵行性評估", "資料分析與糾正措施", "以上皆是"],
+                answer: 3,
+                explanation: "改善機會來源廣泛，涵蓋稽核、數據分析、審查會議與矯正結果。"
+            },
+            {
+                id: 44,
+                clause: "Clause 3.1.2",
+                question: "「最高管理階層 (Top Management)」定義為：",
+                options: ["在最高層級指揮與管制組織的人員或團體", "第一線作業人員", "外部環保局長", "ISO 驗證公司總裁"],
+                answer: 0,
+                explanation: "最高管理階層指在最高層級對企業進行指揮與管制的決策核心。"
+            },
+            {
+                id: 45,
+                clause: "Annex SL / Overview",
+                question: "ISO 14001 與 ISO 9001、ISO 45001 採用相同的「高階架構 (HLS / Annex SL)」，優點為何？",
+                options: ["便於企業整合品質、環境與安衛管理體系 (IMS)", "降低多重驗證的管理成本", "統一專有名詞與條款結構", "以上皆是"],
+                answer: 3,
+                explanation: "Annex SL 架構使得企業能無縫整合多項 ISO 管理標準系統。"
+            }
+        ];
+
+        /* ==========================================================================
+           3. APPLICATION INITIALIZATION & TAB SWITCHING LOGIC
+           ========================================================================== */
+
+        // 自動儲存與恢復測驗紀錄 (防止網頁刷新遺失證書)
+        function saveQuizState() {
+            const stateData = {
+                userName: userName,
+                finalScore: finalScore,
+                isSharedToSocial: isSharedToSocial,
+                unlockedCertType: unlockedCertType,
+                hasCompleted: true
+            };
+            try {
+                localStorage.setItem('iso14001_quiz_state', JSON.stringify(stateData));
+            } catch (e) {
+                console.log("LocalStorage Error:", e);
+            }
+        }
+
+        function restoreQuizStateIfAvailable() {
+            try {
+                const saved = localStorage.getItem('iso14001_quiz_state');
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    if (data && data.hasCompleted && data.finalScore >= 80) {
+                        userName = data.userName || "學員";
+                        finalScore = data.finalScore || 0;
+                        isSharedToSocial = data.isSharedToSocial || false;
+                        unlockedCertType = data.unlockedCertType || null;
+                        
+                        // 自動切換至測驗分頁並顯示結果與證書
+                        switchTab('quiz');
+                        saveQuizState(); displayQuizResult();
+                        return true;
+                    }
+                }
+            } catch (e) {
+                console.log("Restore state error:", e);
+            }
+            return false;
+        }
+
+        window.onload = function() {
+            renderChapterNav();
+            renderActiveChapter();
+            renderKnowledgeBase(QUESTIONS_BANK);
+            initAspectsDemoTable();
+            restoreQuizStateIfAvailable();
+        };
+
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Update Nav Button Styles
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-emerald-400', 'border-b-2', 'border-emerald-400');
+                btn.classList.add('text-slate-300');
+            });
+            const activeNav = document.getElementById(`nav-${tabId}`);
+            if (activeNav) {
+                activeNav.classList.add('text-emerald-400');
+                if (tabId !== 'quiz') activeNav.classList.add('border-b-2', 'border-emerald-400');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        /* ==========================================================================
+           4. CHAPTER JOURNEY SYSTEM (Tab 1)
+           ========================================================================== */
+        function renderChapterNav() {
+            const grid = document.getElementById('chapter-nav-grid');
+            grid.innerHTML = '';
+            CHAPTERS_DATA.forEach((chap, idx) => {
+                const isActive = idx === activeChapterIndex;
+                const isLearned = learnedChapters.has(idx);
+
+                const btn = document.createElement('button');
+                btn.onclick = () => selectChapter(idx);
+                btn.className = `p-3 rounded-xl border text-left transition flex flex-col justify-between h-24 ${
+                    isActive 
+                        ? 'bg-emerald-950/80 border-emerald-400 text-white shadow-lg ring-2 ring-emerald-500/30' 
+                        : isLearned 
+                        ? 'bg-slate-900/90 border-emerald-500/30 text-slate-300 hover:border-emerald-400' 
+                        : 'bg-slate-900/40 border-slate-800 text-slate-500 hover:border-slate-700'
+                }`;
+
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between w-full">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded ${isActive ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'}">Ch ${idx + 1}</span>
+                        ${isLearned ? '<i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>' : '<i class="fa-regular fa-circle text-slate-600 text-xs"></i>'}
+                    </div>
+                    <div class="font-bold text-xs line-clamp-1 mt-1">${chap.title.split('：')[1]}</div>
+                    <div class="text-[10px] text-slate-400 truncate">Clause ${chap.id}</div>
+                `;
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('journey-progress-text').innerText = `${learnedChapters.size} / 7 章節`;
+        }
+
+        function selectChapter(index) {
+            activeChapterIndex = index;
+            learnedChapters.add(index);
+            renderChapterNav();
+            renderActiveChapter();
+        }
+
+        function renderActiveChapter() {
+            const chap = CHAPTERS_DATA[activeChapterIndex];
+            const container = document.getElementById('active-chapter-card');
+
+            let detailsHtml = chap.details.map(d => `
+                <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800/80 hover:border-emerald-500/40 transition">
+                    <h5 class="font-bold text-emerald-300 text-sm mb-1">${d.title}</h5>
+                    <p class="text-xs text-slate-300 leading-relaxed">${d.desc}</p>
+                </div>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">${chap.clause}</span>
+                        <h3 class="text-2xl font-black text-white mt-1">${chap.title}</h3>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="prevChapter()" ${activeChapterIndex === 0 ? 'disabled' : ''} class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-4 py-2 rounded-lg text-xs font-bold transition disabled:opacity-30">上一章</button>
+                        <button onclick="nextChapter()" ${activeChapterIndex === CHAPTERS_DATA.length - 1 ? 'disabled' : ''} class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-xs font-bold transition disabled:opacity-30">下一章</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <!-- Odyssey Metaphor Card -->
+                    <div class="bg-gradient-to-br from-amber-950/30 to-slate-900 p-5 rounded-xl border border-amber-500/20">
+                        <h4 class="text-sm font-bold text-amber-300 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-scroll"></i> 荷馬史詩奧德賽隱喻
+                        </h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">${chap.odysseyTheme}</p>
+                    </div>
+
+                    <!-- ISO 14001 Core Meaning Card -->
+                    <div class="bg-gradient-to-br from-emerald-950/30 to-slate-900 p-5 rounded-xl border border-emerald-500/20">
+                        <h4 class="text-sm font-bold text-emerald-300 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-leaf"></i> ISO 14001 條款精髓
+                        </h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">${chap.isoCore}</p>
+                    </div>
+                </div>
+
+                <!-- Sub-clauses Grid -->
+                <h4 class="text-sm font-bold text-slate-200 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-emerald-400"></i> 細項條款解析
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    ${detailsHtml}
+                </div>
+
+                <!-- Corporate Practical Example -->
+                <div class="bg-slate-900 p-4 rounded-xl border-l-4 border-amber-400">
+                    <h5 class="text-xs font-bold text-amber-300 mb-1 flex items-center gap-2">
+                        <i class="fa-solid fa-industry"></i> 實務產業應用案例
+                    </h5>
+                    <p class="text-xs text-slate-300">${chap.example}</p>
+                </div>
+            `;
+        }
+
+        function prevChapter() {
+            if (activeChapterIndex > 0) selectChapter(activeChapterIndex - 1);
+        }
+
+        function nextChapter() {
+            if (activeChapterIndex < CHAPTERS_DATA.length - 1) selectChapter(activeChapterIndex + 1);
+        }
+
+        /* ==========================================================================
+           5. PDCA COMPASS & ASPECTS CALCULATOR LOGIC (Tab 2)
+           ========================================================================== */
+        const pdcaDetails = {
+            center: { title: "Clause 5 領導統御 (Leadership)", desc: "最高管理階層的承諾、環境政策宣示與權責劃分，是驅動整座 PDCA 永續羅盤轉動的核心軸心。" },
+            plan: { title: "P (Plan) 規劃 - Clause 4 & 6", desc: "理解組織環境與利害關係人需求、氣候變遷衝擊、鑑定環境考量面、評估合規義務、確定風險與機會，並設定具體 SMART 環境目標。" },
+            do: { title: "D (Do) 支援與運作 - Clause 7 & 8", desc: "配置資源、提升員工環境能力與意識、進行內部溝通、控制文件化資訊，並落實日常運作管制與緊急應變演練。" },
+            check: { title: "C (Check) 績效評估 - Clause 9", desc: "監視與量測環境指標（廢水、排放、用電）、校正儀器、執行法規遵行性評估、進行內部稽核及高階管理審查。" },
+            act: { title: "A (Act) 改善提昇 - Clause 10", desc: "處理不符合事項、進行根本原因分析（Root Cause）以採取矯正措施，推動體系持續改善。" }
+        };
+
+        function updatePDCADetail(key) {
+            const info = pdcaDetails[key];
+            if (info) {
+                document.getElementById('pdca-title').innerText = info.title;
+                document.getElementById('pdca-desc').innerText = info.desc;
+            }
+        }
+
+        // Demo Initial Aspects Data
+        let sampleAspects = [
+            { activity: "造船焊接作業", aspect: "焊接煙塵與廢氣", impact: "大氣品質惡化", freq: 4, sev: 3, score: 12, sig: true },
+            { activity: "辦公室日常列印", aspect: "廢紙張產生", impact: "森林資源消耗", freq: 3, sev: 1, score: 3, sig: false },
+            { activity: "船隻底漆塗裝", aspect: "揮發性有機物 (VOCs)", impact: "空氣污染與人體健康危害", freq: 5, sev: 4, score: 20, sig: true }
+        ];
+
+        function initAspectsDemoTable() {
+            renderAspectsTable();
+        }
+
+        function calculateAspectImpact(e) {
+            e.preventDefault();
+            const act = document.getElementById('input-activity').value.trim();
+            const asp = document.getElementById('input-aspect').value.trim();
+            const imp = document.getElementById('input-impact').value.trim();
+            const freq = parseInt(document.getElementById('input-frequency').value);
+            const sev = parseInt(document.getElementById('input-severity').value);
+
+            const score = freq * sev;
+            const sig = score >= 10; // Threshold = 10
+
+            sampleAspects.unshift({ activity: act, aspect: asp, impact: imp, freq, sev, score, sig });
+            renderAspectsTable();
+
+            // Reset form
+            document.getElementById('aspect-form').reset();
+        }
+
+        function renderAspectsTable() {
+            const tbody = document.getElementById('aspects-table-body');
+            tbody.innerHTML = '';
+            sampleAspects.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-900/80 transition";
+                tr.innerHTML = `
+                    <td class="p-2 font-medium text-slate-200">${item.activity}</td>
+                    <td class="p-2 text-slate-300">${item.aspect}</td>
+                    <td class="p-2 text-slate-300">${item.impact}</td>
+                    <td class="p-2 text-center font-bold ${item.score >= 10 ? 'text-amber-400' : 'text-slate-400'}">${item.score} (${item.freq}x${item.sev})</td>
+                    <td class="p-2 text-center">
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${item.sig ? 'bg-red-500/20 border border-red-500/40 text-red-400' : 'bg-slate-800 text-slate-400'}">
+                            ${item.sig ? '重大考量面 (Significant)' : '一般管制'}
+                        </span>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        /* ==========================================================================
+           6. KNOWLEDGE BANK SEARCH & DISPLAY (Tab 3)
+           ========================================================================== */
+        function renderKnowledgeBase(questions) {
+            const list = document.getElementById('knowledge-list');
+            list.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = "glass-card rounded-xl p-4 border border-slate-800/80 hover:border-emerald-500/30 transition flex flex-col justify-between";
+                
+                let optsHtml = q.options.map((opt, oIdx) => `
+                    <div class="text-xs p-1.5 rounded ${oIdx === q.answer ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 font-bold' : 'text-slate-400 bg-slate-900/50'}">
+                        ${String.fromCharCode(65 + oIdx)}. ${opt} ${oIdx === q.answer ? '<i class="fa-solid fa-check text-emerald-400 ml-1"></i>' : ''}
+                    </div>
+                `).join('');
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[10px] font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded">題號 #${q.id}</span>
+                            <span class="text-[10px] text-slate-400">${q.clause}</span>
+                        </div>
+                        <h5 class="text-sm font-bold text-slate-100 mb-3">${q.question}</h5>
+                        <div class="space-y-1 mb-3">${optsHtml}</div>
+                    </div>
+                    <div class="text-[11px] text-slate-400 bg-slate-900 p-2.5 rounded-lg border border-slate-800/80 mt-2">
+                        <strong class="text-emerald-400"><i class="fa-solid fa-circle-info"></i> 解析：</strong> ${q.explanation}
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function filterKnowledgeBase() {
+            const query = document.getElementById('knowledge-search').value.toLowerCase().trim();
+            const filtered = QUESTIONS_BANK.filter(q => 
+                q.question.toLowerCase().includes(query) ||
+                q.clause.toLowerCase().includes(query) ||
+                q.explanation.toLowerCase().includes(query)
+            );
+            renderKnowledgeBase(filtered);
+        }
+
+        /* ==========================================================================
+           7. DYNAMIC QUIZ ENGINE & SCORING (Tab 4) - WITH DATA RECOVERY & TIMESTAMP
+           ========================================================================== */
+        function startQuiz() {
+            const input = document.getElementById('user-name-input').value.trim();
+            if (input) userName = input;
+
+            // 重置分享與最高級解鎖狀態 (確保每次新測驗都必須重新分享才能解鎖高級證書)
+            isSharedToSocial = false;
+            unlockedCertType = null;
+
+            // Randomly select 20 questions out of 45
+            const shuffled = [...QUESTIONS_BANK].sort(() => 0.5 - Math.random());
+            activeQuizQuestions = shuffled.slice(0, 20);
+
+            userAnswers = {};
+            currentQuestionIndex = 0;
+
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-active-screen').classList.remove('hidden');
+
+            document.getElementById('display-user-name').innerText = userName;
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = activeQuizQuestions[currentQuestionIndex];
+            const container = document.getElementById('quiz-question-card');
+
+            // Update Progress Bar
+            const pct = ((currentQuestionIndex + 1) / 20) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+            document.getElementById('quiz-question-counter').innerText = `${currentQuestionIndex + 1} / 20`;
+
+            // Navigation Buttons visibility
+            document.getElementById('quiz-prev-btn').disabled = currentQuestionIndex === 0;
+            
+            if (currentQuestionIndex === 19) {
+                document.getElementById('quiz-next-btn').classList.add('hidden');
+                document.getElementById('quiz-submit-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('quiz-next-btn').classList.remove('hidden');
+                document.getElementById('quiz-submit-btn').classList.add('hidden');
+            }
+
+            const selectedOption = userAnswers[currentQuestionIndex];
+
+            let optionsHtml = q.options.map((opt, oIdx) => {
+                const isSelected = selectedOption === oIdx;
+                return `
+                    <button onclick="selectQuizOption(${oIdx})" class="w-full text-left p-4 rounded-xl border transition flex items-center justify-between ${
+                        isSelected 
+                            ? 'bg-amber-500/20 border-amber-400 text-amber-300 font-bold shadow-md' 
+                            : 'bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-700 hover:bg-slate-900'
+                    }">
+                        <span class="text-sm flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full border border-slate-700 flex items-center justify-center text-xs ${isSelected ? 'bg-amber-400 text-slate-950 font-bold' : 'text-slate-400'}">
+                                ${String.fromCharCode(65 + oIdx)}
+                            </span>
+                            ${opt}
+                        </span>
+                        ${isSelected ? '<i class="fa-solid fa-circle-dot text-amber-400"></i>' : '<i class="fa-regular fa-circle text-slate-600"></i>'}
+                    </button>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-lg">第 ${currentQuestionIndex + 1} 題</span>
+                    <span class="text-xs text-slate-400"><i class="fa-solid fa-bookmark text-emerald-400"></i> ${q.clause}</span>
+                </div>
+                <h4 class="text-lg md:text-xl font-bold text-white mb-6 leading-relaxed">${q.question}</h4>
+                <div class="space-y-3">${optionsHtml}</div>
+            `;
+        }
+
+        function selectQuizOption(optIdx) {
+            userAnswers[currentQuestionIndex] = optIdx;
+            renderQuizQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuizQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < 19) {
+                currentQuestionIndex++;
+                renderQuizQuestion();
+            }
+        }
+
+        function submitQuiz() {
+            // Check if all answered
+            const answeredCount = Object.keys(userAnswers).length;
+            if (answeredCount < 20) {
+                if (!confirm(`您還有 ${20 - answeredCount} 道題目未作答，確定要直接提交測驗嗎？`)) {
+                    return;
+                }
+            }
+
+            // Calculate Score
+            let correctCount = 0;
+            activeQuizQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.answer) {
+                    correctCount++;
+                }
+            });
+
+            finalScore = correctCount * 5; // Each question worth 5 points
+
+            // Determine certificate level text
+            let certType = "未達標";
+            if (finalScore >= 90) certType = "尊爵高級環境艦長";
+            else if (finalScore >= 80) certType = "中階環境航海家";
+
+            // Get local timestamp
+            const now = new Date();
+            const submitTime = now.toLocaleString("zh-TW", { hour12: false });
+
+            // =========================================================================
+            // 數據回收設定 (預設支援 Google 表單，亦可切換至 Cloudflare Worker)
+            // =========================================================================
+            
+            // 方案 A：Google 表單 (已修正 Form URL 與資料填入邏輯)
+            const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSeJw_NISch3m_68mX3S518zs7KEE-0ePFiImcY14B0XOHEAFA/formResponse";
+            const formData = new FormData();
+            formData.append("entry.1690897851", `【姓名】: ${userName} | 【總分】: ${finalScore} | 【答對題數】: ${correctCount} | 【證書等級】: ${certType} | 【測驗時間】: ${submitTime}`);
+
+            fetch(googleFormUrl, {
+                method: "POST",
+                mode: "no-cors",
+                body: formData
+            }).then(() => {
+                console.log("測驗數據與時間已成功回收上傳");
+            }).catch(err => {
+                console.error("數據回收失敗:", err);
+            });
+
+            /*
+            // 方案 B：Cloudflare Worker (如改用 Cloudflare Worker 可取消此註解)
+            const cfWorkerUrl = "https://your-worker-subdomain.workers.dev/api/quiz-result";
+            fetch(cfWorkerUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    userName: userName,
+                    score: finalScore,
+                    correctCount: correctCount,
+                    certType: certType,
+                    submitTime: submitTime
+                })
+            }).catch(err => console.error("Cloudflare Worker 數據回收失敗:", err));
+            */
+
+            saveQuizState(); displayQuizResult();
+        }
+
+        function displayQuizResult() {
+            document.getElementById('quiz-active-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+
+            const resultSummary = document.getElementById('result-summary-card');
+            const certWrapper = document.getElementById('certificate-wrapper');
+
+            let passGrade = finalScore >= 80;
+            let seniorGrade = finalScore >= 90;
+
+            if (passGrade) {
+                // Confetti celebration
+                confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+            }
+
+            let badgeBannerHtml = "";
+            if (seniorGrade) {
+                badgeBannerHtml = `
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 font-bold text-sm mb-4">
+                        <i class="fa-solid fa-crown"></i> 榮獲尊爵高級門檻 (得分 ≥ 90)
+                    </div>
+                `;
+            } else if (passGrade) {
+                badgeBannerHtml = `
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-bold text-sm mb-4">
+                        <i class="fa-solid fa-medal"></i> 榮獲中階合格門檻 (得分 ≥ 80)
+                    </div>
+                `;
+            } else {
+                badgeBannerHtml = `
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-400 font-bold text-sm mb-4">
+                        <i class="fa-solid fa-circle-xmark text-red-400"></i> 未達 80 分標準 (需繼續努力)
+                    </div>
+                `;
+            }
+
+            resultSummary.innerHTML = `
+                ${badgeBannerHtml}
+                <h3 class="text-3xl font-black text-white mb-2">測驗成績結算：${finalScore} 分</h3>
+                <p class="text-sm text-slate-300 mb-6">學員 <strong class="text-amber-400">${userName}</strong>，您共答對了 <strong>${finalScore / 5}</strong> / 20 題</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-xl mx-auto mb-6 text-left">
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                        <span class="text-xs text-slate-400">中階環境航海家證書 (標準 80 分)</span>
+                        <div class="text-sm font-bold mt-1 ${finalScore >= 80 ? 'text-emerald-400' : 'text-slate-500'}">
+                            ${finalScore >= 80 ? '<i class="fa-solid fa-check-circle"></i> 已解鎖資格' : '<i class="fa-solid fa-lock"></i> 未解鎖 (未達80分)'}
+                        </div>
+                    </div>
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+                        <span class="text-xs text-slate-400">尊爵高級環境艦長證書 (標準 90 分 + 社群分享)</span>
+                        <div class="text-sm font-bold mt-1 ${finalScore >= 90 ? (isSharedToSocial ? 'text-amber-400' : 'text-amber-300/80') : 'text-slate-500'}">
+                            ${finalScore >= 90 ? (isSharedToSocial ? '<i class="fa-solid fa-crown"></i> 已完全解鎖尊爵證書' : '<i class="fa-solid fa-unlock-keyhole"></i> 達標！請點下方按鈕分享解鎖') : '<i class="fa-solid fa-lock"></i> 未解鎖 (未達90分)'}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4">
+                    <button onclick="startQuiz()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold px-6 py-2.5 rounded-xl text-sm transition">
+                        <i class="fa-solid fa-rotate-right"></i> 重新抽題挑戰
+                    </button>
+                </div>
+            `;
+
+            // Manage Certificate Unlocking logic
+            if (passGrade) {
+                certWrapper.classList.remove('hidden');
+                if (seniorGrade && isSharedToSocial) {
+                    unlockedCertType = 'senior';
+                } else if (seniorGrade && !isSharedToSocial) {
+                    unlockedCertType = 'intermediate'; // default to intermediate until shared
+                } else {
+                    unlockedCertType = 'intermediate';
+                }
+
+                // Show share button and control download button if >= 90
+                const shareBtn = document.getElementById('social-share-btn');
+                const dlBtn = document.getElementById('download-cert-btn');
+                if (seniorGrade) {
+                    shareBtn.classList.remove('hidden');
+                    if (isSharedToSocial) {
+                        shareBtn.innerHTML = `<i class="fa-solid fa-check"></i> 已分享解鎖尊爵證書`;
+                        shareBtn.classList.remove('bg-sky-600', 'hover:bg-sky-500');
+                        shareBtn.classList.add('bg-amber-600', 'hover:bg-amber-500');
+                        
+                        dlBtn.classList.remove('bg-slate-700', 'text-slate-400', 'cursor-not-allowed', 'opacity-70');
+                        dlBtn.classList.add('bg-amber-500', 'hover:bg-amber-400', 'text-slate-950');
+                        dlBtn.innerHTML = `<i class="fa-solid fa-download"></i> 下載尊爵高級 PNG 證書`;
+                    } else {
+                        shareBtn.innerHTML = `<i class="fa-brands fa-share-nodes"></i> 社群分享解鎖高級證書`;
+                        shareBtn.classList.remove('bg-amber-600', 'hover:bg-amber-500');
+                        shareBtn.classList.add('bg-sky-600', 'hover:bg-sky-500');
+
+                        dlBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500', 'bg-amber-500', 'hover:bg-amber-400', 'text-slate-950', 'text-white');
+                        dlBtn.classList.add('bg-slate-700', 'text-slate-400', 'cursor-not-allowed', 'opacity-70');
+                        dlBtn.innerHTML = `<i class="fa-solid fa-lock"></i> 需完成社群分享才能下載高級證書`;
+                    }
+                } else {
+                    shareBtn.classList.add('hidden');
+                    dlBtn.classList.remove('bg-slate-700', 'text-slate-400', 'cursor-not-allowed', 'opacity-70', 'bg-amber-500', 'hover:bg-amber-400', 'text-slate-950');
+                    dlBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-500', 'text-white');
+                    dlBtn.innerHTML = `<i class="fa-solid fa-download"></i> 下載中階高清 PNG 證書`;
+                }
+
+                const lockBanner = document.getElementById('senior-lock-banner');
+                if (lockBanner) {
+                    if (seniorGrade && !isSharedToSocial) {
+                        lockBanner.classList.remove('hidden');
+                    } else {
+                        lockBanner.classList.add('hidden');
+                    }
+                }
+                drawCertificateOnCanvas();
+            } else {
+                certWrapper.classList.add('hidden');
+            }
+        }
+
+        
+        // 智慧型社群分享與真實分享驗證機制
+        function shareToSocialMedia(e) {
+            if (e && e.preventDefault) e.preventDefault();
+            if (finalScore < 90) return;
+
+            const currentUrl = (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+                ? 'https://iso14001-odyssey.github.io' // 備用公開分享網址，避免在地端 file:// 時 FB/LINE 報錯
+                : window.location.href;
+
+            const shareData = {
+                title: 'ISO 14001 奧德賽永續航程認證',
+                text: `我在 ISO 14001 奧德賽永續航程測驗中考取了 ${finalScore} 分的高分！快來挑戰！`,
+                url: currentUrl
+            };
+
+            // 優先使用行動端原生 Web Share API（此 API 能真正精確捕捉使用者是否點擊「發布/傳送」或「取消」）
+            if (navigator.share) {
+                navigator.share(shareData).then(() => {
+                    // 使用者確實完成了手機原生的分享發布
+                    unlockSeniorCertificate();
+                }).catch((err) => {
+                    if (err.name !== 'AbortError') {
+                        // 若原生分享不支援則降級開啟選擇彈窗
+                        showShareModal();
+                    }
+                    // 若使用者點擊取消 (AbortError)，則不解鎖證書，完全不動作！
+                });
+            } else {
+                showShareModal();
+            }
+        }
+
+        function showShareModal() {
+            const modal = document.getElementById('share-modal');
+            if (modal) {
+                resetShareModalUI();
+                modal.classList.remove('hidden');
+            }
+        }
+
+        function confirmSocialShare(platform) {
+            const rawText = `我在 ISO 14001 奧德賽永續航程測驗中考取了 ${finalScore} 分的高分！快來挑戰！`;
+            const shareText = encodeURIComponent(rawText);
+            
+            // 處理地端 file:// 或 localhost 的無效網址問題
+            let targetUrl = window.location.href;
+            if (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                targetUrl = 'https://iso14001-odyssey.github.io'; 
+            }
+            const shareUrl = encodeURIComponent(targetUrl);
+
+            if (platform === 'line') {
+                window.open(`https://social-plugins.line.me/lineit/share?url=${shareUrl}&text=${shareText}`, '_blank');
+            } else if (platform === 'facebook') {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(`${rawText} ${targetUrl}`);
+                }
+                const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`;
+                window.open(fbUrl, '_blank');
+            } else if (platform === 'copy') {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(`${rawText}\n${targetUrl}`);
+                }
+                alert("已複製測驗連結與榮譽成績！");
+            }
+
+            // 顯示第二階段「確認已發布貼文」按鈕，不自動解鎖，防止未分享即拿證書
+            showVerifyShareStep();
+        }
+
+        function showVerifyShareStep() {
+            document.getElementById('share-options-grid').classList.add('hidden');
+            document.getElementById('share-verify-step').classList.remove('hidden');
+        }
+
+        function resetShareModalUI() {
+            document.getElementById('share-options-grid').classList.remove('hidden');
+            document.getElementById('share-verify-step').classList.add('hidden');
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById('share-modal');
+            if (modal) modal.classList.add('hidden');
+            resetShareModalUI();
+        }
+
+        function userVerifiedShareCompleted() {
+            closeShareModal();
+            unlockSeniorCertificate();
+        }
+
+        function unlockSeniorCertificate() {
+            isSharedToSocial = true;
+            unlockedCertType = 'senior';
+            alert("🎉 感謝分享！已成功解鎖【ISO 14001 尊爵高級環境艦長證書】！");
+            saveQuizState(); displayQuizResult();
+        }
+
+        /* ==========================================================================
+           8. CANVAS CERTIFICATE GENERATOR & DOWNLOAD
+           ========================================================================== */
+        function drawCertificateOnCanvas() {
+            const canvas = document.getElementById('cert-canvas');
+            const ctx = canvas.getContext('2d');
+
+            const isSenior = unlockedCertType === 'senior';
+
+            // Background & Border
+            ctx.fillStyle = isSenior ? '#0f172a' : '#fcfbf7';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Outer Ornate Frame
+            ctx.lineWidth = 12;
+            ctx.strokeStyle = isSenior ? '#f59e0b' : '#059669';
+            ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = isSenior ? '#fbbf24' : '#10b981';
+            ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
+
+            // Watermark Icon
+            ctx.font = '900 120px "Font Awesome 6 Free"';
+            ctx.fillStyle = isSenior ? 'rgba(245, 158, 11, 0.05)' : 'rgba(5, 150, 105, 0.05)';
+            ctx.textAlign = 'center';
+            ctx.fillText('ñ3d', canvas.width / 2, canvas.height / 2 + 30);
+
+            // Certificate Header
+            ctx.fillStyle = isSenior ? '#fbbf24' : '#065f46';
+            ctx.font = 'bold 20px "Cinzel", "Noto Sans TC", serif';
+            ctx.fillText('ISO 14001 ENVIRONMENTAL MANAGEMENT SYSTEM', canvas.width / 2, 90);
+
+            ctx.font = '800 36px "Noto Sans TC", sans-serif';
+            ctx.fillStyle = isSenior ? '#f59e0b' : '#047857';
+            const certTitle = isSenior ? '尊爵高級環境艦長證書' : '中階環境航海家證書';
+            ctx.fillText(certTitle, canvas.width / 2, 145);
+
+            // Decorative Line
+            ctx.beginPath();
+            ctx.moveTo(canvas.width / 2 - 150, 165);
+            ctx.lineTo(canvas.width / 2 + 150, 165);
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = isSenior ? '#f59e0b' : '#10b981';
+            ctx.stroke();
+
+            // Recipient Body
+            ctx.font = '18px "Noto Sans TC", sans-serif';
+            ctx.fillStyle = isSenior ? '#cbd5e1' : '#475569';
+            ctx.fillText('茲證明學員', canvas.width / 2, 220);
+
+            ctx.font = 'bold 38px "Noto Sans TC", sans-serif';
+            ctx.fillStyle = isSenior ? '#ffffff' : '#0f172a';
+            ctx.fillText(userName, canvas.width / 2, 275);
+
+            ctx.font = '16px "Noto Sans TC", sans-serif';
+            ctx.fillStyle = isSenior ? '#94a3b8' : '#64748b';
+            ctx.fillText('已成功研習並精通 ISO 14001:2026 環境管理體系規範', canvas.width / 2, 330);
+            ctx.fillText('與荷馬史詩《奧德賽》永續管理機制，並通過高階評測：', canvas.width / 2, 360);
+
+            // Score Box
+            ctx.fillStyle = isSenior ? 'rgba(245, 158, 11, 0.15)' : 'rgba(16, 185, 129, 0.1)';
+            ctx.fillRect(canvas.width / 2 - 120, 395, 240, 50);
+            ctx.font = 'bold 22px "Noto Sans TC", sans-serif';
+            ctx.fillStyle = isSenior ? '#fbbf24' : '#047857';
+            ctx.fillText(`總測驗成績：${finalScore} 分`, canvas.width / 2, 428);
+
+            // Verification Details & Stamp
+            const certId = `ISO14K26-${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+            const today = new Date().toISOString().split('T')[0];
+
+            ctx.font = '13px monospace';
+            ctx.fillStyle = isSenior ? '#64748b' : '#94a3b8';
+            ctx.textAlign = 'left';
+            ctx.fillText(`證書編號: ${certId}`, 70, 580);
+            ctx.fillText(`頒發日期: ${today}`, 70, 605);
+            ctx.fillText(`認證標準: ISO 14001:2026 Annex SL`, 70, 630);
+
+            // Official Gold Seal Badge (Right Bottom)
+            ctx.save();
+            ctx.translate(canvas.width - 150, 580);
+
+            ctx.beginPath();
+            ctx.arc(0, 0, 45, 0, Math.PI * 2);
+            ctx.fillStyle = isSenior ? '#f59e0b' : '#059669';
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(0, 0, 39, 0, Math.PI * 2);
+            ctx.strokeStyle = isSenior ? '#fef3c7' : '#ecfdf5';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.font = 'bold 12px "Noto Sans TC", sans-serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.fillText('ODYSSEY', 0, -8);
+            ctx.fillText('VERIFIED', 0, 10);
+            ctx.fillText('★ 永續 ★', 0, 25);
+
+            ctx.restore();
+        }
+
+        function downloadCertificate() {
+            if (finalScore >= 90 && !isSharedToSocial) {
+                alert("🔒 您的成績已達 90 分尊爵高級門檻！請先完成「社群分享」並通過驗證，即可解鎖並下載尊爵高級環境艦長證書。");
+                shareToSocialMedia();
+                return;
+            }
+            const canvas = document.getElementById('cert-canvas');
+            const image = canvas.toDataURL("image/png");
+            
+            const link = document.createElement('a');
+            const levelTag = unlockedCertType === 'senior' ? 'Senior_Captain' : 'Intermediate_Navigator';
+            link.download = `ISO14001_Odyssey_${levelTag}_${userName}.png`;
+            link.href = image;
+            link.click();
+        }
+    </script>
+
+    <!-- Social Share Modal with Verification Step -->
+    <div id="share-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="glass-card rounded-2xl border border-amber-500/40 p-6 max-w-md w-full text-center space-y-5 shadow-2xl">
+            <div class="w-16 h-16 bg-amber-500/20 border-2 border-amber-400 rounded-full flex items-center justify-center mx-auto text-amber-400 text-2xl">
+                <i class="fa-brands fa-share-nodes"></i>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold text-white mb-1">社群分享解鎖最高榮譽</h4>
+                <p class="text-xs text-slate-300 leading-relaxed">您的成績達標（90 分以上）！請選擇下方平台發布心得，完成後即可獲頒【尊爵高級環境艦長證書】。</p>
+            </div>
+
+            <!-- Step 1: Choose Platform -->
+            <div id="share-options-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" onclick="event.preventDefault(); confirmSocialShare('line');" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-line text-base"></i> LINE 分享
+                </button>
+                <button type="button" onclick="event.preventDefault(); confirmSocialShare('facebook');" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-facebook-f text-base"></i> FB 分享
+                </button>
+                <button type="button" onclick="event.preventDefault(); confirmSocialShare('copy');" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-link text-base"></i> 複製連結
+                </button>
+            </div>
+
+            <!-- Step 2: Verification Action (Appears after user opens LINE/FB/Copy) -->
+            <div id="share-verify-step" class="hidden space-y-3 bg-slate-900/90 p-4 rounded-xl border border-amber-500/30">
+                <p class="text-xs text-amber-300 font-medium">已為您開啟社群分頁並複製榮譽內容！</p>
+                <p class="text-[11px] text-slate-400">請前往社群發布貼文/訊息後，點擊下方按鈕進行驗證解鎖：</p>
+                <button type="button" onclick="event.preventDefault(); userVerifiedShareCompleted();" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-black py-2.5 rounded-xl text-xs transition shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-check"></i> 我已完成社群發布，解鎖尊爵證書
+                </button>
+                <button type="button" onclick="event.preventDefault(); resetShareModalUI();" class="text-[10px] text-slate-400 hover:text-slate-200 block mx-auto">
+                    ← 重選分享平台
+                </button>
+            </div>
+
+            <button type="button" onclick="event.preventDefault(); closeShareModal();" class="text-xs text-slate-400 hover:text-slate-200 underline block mx-auto">
+                取消 / 稍後再說
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>
